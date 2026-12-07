@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "晶石自动跳",
+  "version": "1.0.0",
+  "description": "测量小人到下一块中心的距离，自动控制蓄力。",
+  "content_scripts": [{
+    "matches": ["https://xjy.nekko.cn/portal/crystal-hop/*"],
+    "js": ["auto-hop.js"],
+    "world": "MAIN",
+    "run_at": "document_idle"
+  }]
+}
