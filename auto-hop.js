@@ -1,6 +1,16 @@
 (() => {
   "use strict";
   if (location.port !== "1234" || document.getElementById("hop-auto-toggle")) return;
+  const practice = document.querySelector('a[href$="/crystal-hop/practice.html"], a[href="practice.html"]');
+  if (practice && new URL(practice.href).pathname !== location.pathname) {
+    const link = document.createElement("a");
+    link.id = "hop-auto-toggle";
+    link.href = practice.href;
+    link.textContent = "进入自动跳练习";
+    link.style.cssText = "position:fixed;right:4%;bottom:4%;z-index:99999;background:#25291e;color:white;border-radius:24px;padding:10px 18px;font:600 14px system-ui";
+    document.body.append(link);
+    return;
+  }
   const canvas = document.getElementById("scene");
   const engines = [window.HopEventsGame, window.HopGame]
     .map(engine => engine?.prototype)
@@ -76,7 +86,7 @@
   }
 
   function schedule(callback) {
-    if (callback.name !== "frame" || !String(callback).includes("game.tick(dt)")) {
+    if (callback.name !== "frame" || !String(callback).includes("requestAnimationFrame(frame)")) {
       return nativeFrame(callback);
     }
     gameFrame = callback;
